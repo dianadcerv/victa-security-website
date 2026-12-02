@@ -10,7 +10,7 @@
 
   .capabilities-print-root {
     background: #fff !important;
-    color: #1a2430 !important;
+    color: #111827 !important;
   }
 
   .capabilities-print-root .capabilities-surface {
@@ -18,38 +18,125 @@
     padding: 0 !important;
   }
 
-  .capabilities-print-root .capabilities-card {
+  .capabilities-print-root .capabilities-statement {
+    overflow: visible !important;
+    display: grid !important;
+    grid-template-columns: minmax(14rem, 18rem) minmax(0, 1fr) !important;
+    gap: 1.25rem !important;
+    align-items: start !important;
+  }
+
+  .capabilities-print-root .capabilities-statement > div {
+    position: static !important;
+    top: auto !important;
+  }
+
+  .capabilities-print-root .capabilities-card,
+  .capabilities-print-root .capabilities-sidebar-panel {
     break-inside: avoid;
-    border-color: #c9d3dd !important;
     background: #fff !important;
+    border-color: #d1d5db !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+
+  .capabilities-print-root .capabilities-sidebar-panel {
+    background: #f3f4f6 !important;
+  }
+
+  .capabilities-print-root .capabilities-print-header-band,
+  .capabilities-print-root .capabilities-highlight-band,
+  .capabilities-print-root .capabilities-print-footer-cta {
+    background: #f3f4f6 !important;
+    -webkit-print-color-adjust: economy;
+    print-color-adjust: economy;
+  }
+
+  .capabilities-print-root .capabilities-print-header-band {
+    border-bottom-color: #d97706 !important;
+  }
+
+  .capabilities-print-root [class*='bg-slate-900'] {
+    background-color: #fff !important;
+  }
+
+  .capabilities-print-root .capabilities-sidebar-contact {
+    background: #fff !important;
+    border: 1px solid #d1d5db !important;
+    border-top: 3px solid #d97706 !important;
+    color: #111827 !important;
+  }
+
+  .capabilities-print-root .capabilities-sidebar-contact strong,
+  .capabilities-print-root .capabilities-sidebar-contact a {
+    color: #111827 !important;
+    text-decoration: none;
+  }
+
+  .capabilities-print-root .capabilities-sidebar-contact a[href^='mailto'],
+  .capabilities-print-root .capabilities-sidebar-contact a[href^='http'] {
+    text-decoration: underline;
+  }
+
+  .capabilities-print-root .text-white,
+  .capabilities-print-root .text-slate-50,
+  .capabilities-print-root .text-slate-100,
+  .capabilities-print-root .text-slate-200,
+  .capabilities-print-root .text-slate-300 {
+    color: #111827 !important;
+  }
+
+  .capabilities-print-root .text-slate-400 {
+    color: #374151 !important;
+  }
+
+  .capabilities-print-root .text-slate-500 {
+    color: #4b5563 !important;
+  }
+
+  .capabilities-print-root .text-amber-400,
+  .capabilities-print-root .text-amber-500 {
+    color: #92400e !important;
+  }
+
+  .capabilities-print-root a {
+    color: #1e3a5f !important;
+  }
+
+  .capabilities-print-root .border-slate-700,
+  .capabilities-print-root .border-slate-800 {
+    border-color: #d1d5db !important;
+  }
+
+  .capabilities-print-root hr {
+    border-color: #d1d5db !important;
   }
 
   .capabilities-print-root .clear-armor-testing {
     break-inside: avoid;
-    color: #1a2430 !important;
+    color: #111827 !important;
   }
 
-  .capabilities-print-root .clear-armor-testing .text-slate-300,
-  .capabilities-print-root .clear-armor-testing .text-slate-500 {
-    color: #3c5873 !important;
-  }
-
-  .capabilities-print-root .capabilities-highlight-band {
-    background: #0f172a !important;
+  .capabilities-print-root img {
+    max-width: 100% !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
 
-  .capabilities-print-root .capabilities-sidebar-panel {
-    background: #eef2f6 !important;
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-    overflow: visible !important;
+  .capabilities-print-root figure {
     break-inside: avoid;
   }
 
-  .capabilities-print-root .capabilities-statement {
-    overflow: visible !important;
+  .capabilities-print-root [class*='aspect-'] {
+    background: #f3f4f6 !important;
+  }
+
+  .capabilities-print-root ul {
+    color: #111827 !important;
+  }
+
+  .capabilities-print-root li::marker {
+    color: #374151 !important;
   }
 
   @page {

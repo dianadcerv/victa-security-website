@@ -49,7 +49,7 @@ function UsFlagIcon({ className = 'h-7 w-auto' }) {
 export function CapabilitiesStatementHeader({ showFlag = true }) {
   return (
     <div className="capabilities-card rounded-lg border border-slate-800 bg-slate-900/60 overflow-hidden">
-      <div className="border-b-[5px] border-amber-500 bg-[#0F172A] px-5 py-6 md:px-8">
+      <div className="capabilities-print-header-band border-b-[5px] border-amber-500 bg-[#0F172A] px-5 py-6 md:px-8">
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div className="space-y-2">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-500">Capabilities statement</p>
@@ -198,7 +198,7 @@ export default function CapabilitiesStatement({
         </p>
 
         {showFooterCta ? (
-          <div className="capabilities-card rounded-lg border border-slate-800 bg-[#0F172A] px-6 py-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-t-4 border-t-amber-500">
+          <div className="capabilities-print-footer-cta capabilities-card rounded-lg border border-slate-800 bg-[#0F172A] px-6 py-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-t-4 border-t-amber-500">
             <p className="font-bold text-white text-lg">{CAPABILITIES_FOOTER_CTA}</p>
             <div className="text-slate-300 text-sm text-left sm:text-right">
               <p>

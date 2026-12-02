@@ -61,7 +61,7 @@ function CompanyRegistrationBlock({ compact = false }) {
         <div className="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1">Affiliations</div>
         <p className="text-slate-300 text-sm leading-relaxed">{AFFILIATIONS}</p>
       </div>
-      <div className="rounded border-t-[3px] border-amber-500 bg-slate-950 p-3 text-slate-300 text-sm">
+      <div className="capabilities-sidebar-contact rounded border-t-[3px] border-amber-500 bg-slate-950 p-3 text-slate-300 text-sm">
         <strong className="text-white">{VICTA_CONTACT.name}</strong>, {VICTA_CONTACT.title}
         <br />
         <a href={`mailto:${VICTA_CONTACT.email}`} className="text-amber-400 hover:text-amber-300">
