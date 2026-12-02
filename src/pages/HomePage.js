@@ -277,6 +277,19 @@ export default function HomePage() {
                 experts. Together with their expertise, I can support you in protecting your people, equipment, and facility
                 so you can keep growing.
               </p>
+              <p>
+                I believe the only way to protect the proverbial village is to work together. That is why I am building a
+                network of trusted partners I can stand behind and call on whenever my community needs the right products or
+                services. If you read this page and thought, &quot;That is how I want to show up for people too,&quot; I would
+                love to{' '}
+                <a
+                  href="mailto:diana@victasecuritysolutions.com"
+                  className="text-amber-500 hover:text-amber-400 underline underline-offset-2"
+                >
+                  hear from you
+                </a>{' '}
+                and open a conversation about joining forces.
+              </p>
             </div>
           </div>
           <a
