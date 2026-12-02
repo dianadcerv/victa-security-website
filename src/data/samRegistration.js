@@ -195,6 +195,28 @@ export const MANUFACTURER_PAST_PERFORMANCE = {
     "Additional past performance references are available upon request. We keep a strict confidentiality policy for our clients' benefit.",
 };
 
+/** Clear-Armor manufacturer testing and standards (published by Clear-Armor). */
+export const CLEAR_ARMOR_TESTING = {
+  sectionTitle: 'Clear-Armor testing & standards',
+  attributionNote:
+    'Manufacturer testing and standards published by Clear-Armor, as of 2026. Testing documents available upon request.',
+  items: [
+    'ANSI Z97.1: Glazing Materials',
+    'ASTM E84: Burn Resistance by Intertek Testing Lab',
+    'ASTM F1233: Combined Ballistic / Physical Attack',
+    'ASTM F3561: Forced Entry Impact Resistant',
+    'BMAG Level 1: Blast Mitigation',
+    'CPSC 16 CFR: Architectural Glazing',
+    'GSA Level 1 & 2: Blast Resistance',
+    'Hospital Safety Compliance',
+    'Hurricane Testing Standards',
+    'Limited Lifetime Warranty',
+    'Third-Party Impact: EM356P4A',
+    'UL / ULC 752: Bullet Resistance, third-party tested',
+    'ULC S332-93: Canadian Burglar Resist / Bullet Resistance',
+  ],
+};
+
 export const CLEAR_ARMOR_HIGHLIGHTS = [
   {
     title: 'Retrofit, not replace',

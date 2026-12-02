@@ -24,6 +24,16 @@
     background: #fff !important;
   }
 
+  .capabilities-print-root .clear-armor-testing {
+    break-inside: avoid;
+    color: #1a2430 !important;
+  }
+
+  .capabilities-print-root .clear-armor-testing .text-slate-300,
+  .capabilities-print-root .clear-armor-testing .text-slate-500 {
+    color: #3c5873 !important;
+  }
+
   .capabilities-print-root .capabilities-highlight-band {
     background: #0f172a !important;
     -webkit-print-color-adjust: exact;

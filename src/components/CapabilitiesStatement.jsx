@@ -1,4 +1,5 @@
 import React from 'react';
+import ClearArmorTestingSection from './ClearArmorTestingSection';
 import CodeDefinitionList from './CodeDefinitionList';
 import {
   AFFILIATIONS,
@@ -289,6 +290,8 @@ export default function CapabilitiesStatement({ layout = 'stacked', showPhotos =
             </div>
           </section>
         ) : null}
+
+        <ClearArmorTestingSection />
 
         <section className="capabilities-highlight-band capabilities-card grid gap-4 rounded-lg bg-[#0F172A] p-6 sm:grid-cols-2 text-slate-300 text-sm">
           {CLEAR_ARMOR_HIGHLIGHTS.map((item) => (
