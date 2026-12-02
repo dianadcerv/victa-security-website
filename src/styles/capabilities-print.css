@@ -1,0 +1,43 @@
+@media print {
+  nav,
+  footer {
+    display: none !important;
+  }
+
+  .capabilities-print-hide {
+    display: none !important;
+  }
+
+  .capabilities-print-root {
+    background: #fff !important;
+    color: #1a2430 !important;
+  }
+
+  .capabilities-print-root .capabilities-surface {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  .capabilities-print-root .capabilities-card {
+    break-inside: avoid;
+    border-color: #c9d3dd !important;
+    background: #fff !important;
+  }
+
+  .capabilities-print-root .capabilities-highlight-band {
+    background: #0f172a !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .capabilities-print-root .capabilities-sidebar-panel {
+    background: #eef2f6 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  @page {
+    margin: 0.55in;
+    size: letter;
+  }
+}
