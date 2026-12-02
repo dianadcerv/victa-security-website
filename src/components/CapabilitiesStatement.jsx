@@ -212,7 +212,7 @@ export default function CapabilitiesStatement({ layout = 'stacked', showPhotos =
           ))}
         </section>
 
-                <section className="space-y-4">
+        <section className="space-y-4">
           <SectionLabel>Who this is for</SectionLabel>
           <div className="grid gap-4 md:grid-cols-3">
             {CAPABILITIES_AUDIENCES.map((card) => (
