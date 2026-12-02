@@ -75,7 +75,7 @@ export const NAICS_CODES = [
 
 /** Product Service Codes (PSC) registered in SAM.gov. */
 export const PRODUCT_SERVICE_CODES = [
-  { code: '5680', title: 'Miscellaneous Construction Materials' },
+  { code: '5680', title: 'Miscellaneous Construction Materials', primary: true },
   { code: 'R499', title: 'Support: Professional: Other' },
   { code: 'R707', title: 'Support: Management: Contract/Procurement/Acquisition Support' },
   { code: 'S216', title: 'Housekeeping: Facilities Operations Support' },

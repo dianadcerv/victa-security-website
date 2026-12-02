@@ -1,23 +1,20 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Building2, Download, Mail, ChevronRight, FileText } from 'lucide-react';
+import { ArrowRight, Building2, Download, Mail, FileText } from 'lucide-react';
 import PageMeta from '../components/PageMeta';
 import CapabilitiesStatement, { CapabilitiesStatementHeader } from '../components/CapabilitiesStatement';
+import GovernmentCompanyProfile from '../components/GovernmentCompanyProfile';
 import ProcurementPortalsSection from '../components/ProcurementPortalsSection';
 import { useConsultation } from '../context/ConsultationContext';
 import {
   CAPABILITY_STATEMENT_PATH,
   CONTRACTING_EMAIL,
-  PRODUCT_SERVICE_CODES,
   SHOW_CAPABILITY_STATEMENT_SECTION,
   VICTA_CONTACT,
-  formatPhysicalAddress,
-  SAM_REGISTRATION,
 } from '../data/samRegistration';
 
 export default function GovernmentPage() {
   const { openConsultation } = useConsultation();
-  const addressLine = formatPhysicalAddress();
 
   return (
     <>
@@ -62,40 +59,9 @@ export default function GovernmentPage() {
         <div className="max-w-6xl mx-auto space-y-10">
           <CapabilitiesStatementHeader showFlag />
 
-          <div className="p-6 rounded-lg border border-slate-800 bg-slate-900/40">
-            <h2 className="text-lg font-bold mb-4">Registration snapshot</h2>
-            <dl className="grid sm:grid-cols-2 gap-x-8 gap-y-4 text-sm">
-              {[
-                ['Legal name', SAM_REGISTRATION.legalName],
-                ['UEI', SAM_REGISTRATION.uei],
-                ['CAGE code', SAM_REGISTRATION.cageCode],
-                ['SAM.gov status', SAM_REGISTRATION.samStatus],
-                ['Ownership', SAM_REGISTRATION.ownership],
-                ['Service area', SAM_REGISTRATION.serviceArea],
-                ['Business address', addressLine],
-              ].map(([label, value]) => (
-                <div key={label}>
-                  <dt className="text-xs uppercase tracking-wide text-slate-500">{label}</dt>
-                  <dd className="text-slate-100 font-medium mt-0.5">{value}</dd>
-                </div>
-              ))}
-            </dl>
-            <div className="mt-6 pt-4 border-t border-slate-800">
-              <h3 className="text-xs uppercase tracking-wide text-slate-500 mb-2">Product Service Codes (PSC)</h3>
-              <ul className="space-y-2">
-                {PRODUCT_SERVICE_CODES.map((entry) => (
-                  <li key={entry.code} className="flex gap-2 text-slate-300 text-sm">
-                    <ChevronRight className="text-amber-500 flex-shrink-0 mt-0.5" size={16} aria-hidden />
-                    <span>
-                      <span className="font-semibold text-slate-100">{entry.code}</span>: {entry.title}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
+          <GovernmentCompanyProfile variant="full" />
 
-          <CapabilitiesStatement layout="stacked" showPhotos showFooterCta />
+          <CapabilitiesStatement layout="stacked" showPhotos showFooterCta includeCompanyProfile={false} />
         </div>
       </section>
 
