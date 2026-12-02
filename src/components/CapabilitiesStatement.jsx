@@ -134,7 +134,9 @@ function CompanyDataSidebar({ className = '' }) {
           {VICTA_CONTACT.phone}
         </a>
         <br />
-        {VICTA_CONTACT.website}
+        <a href={VICTA_CONTACT.websiteUrl} className="text-amber-400 hover:text-amber-300">
+          {VICTA_CONTACT.website}
+        </a>
       </div>
     </aside>
   );
@@ -147,7 +149,7 @@ export function CapabilitiesStatementHeader({ showFlag = true }) {
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div className="space-y-2">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-500">Capabilities statement</p>
-            <h1 className="text-2xl md:text-3xl font-extrabold text-white">Victa Security Solutions</h1>
+            <h1 className="text-2xl md:text-3xl font-extrabold text-white">{SAM_REGISTRATION.legalName}</h1>
             <p className="text-slate-300 text-sm md:text-base max-w-xl">{CAPABILITIES_TAGLINE}</p>
           </div>
           {showFlag ? (
@@ -315,7 +317,10 @@ export default function CapabilitiesStatement({ layout = 'stacked', showPhotos =
                 {VICTA_CONTACT.email}
               </p>
               <p>
-                {VICTA_CONTACT.phone} · {VICTA_CONTACT.website}
+                {VICTA_CONTACT.phone} ·{' '}
+                <a href={VICTA_CONTACT.websiteUrl} className="text-amber-400 hover:text-amber-300">
+                  {VICTA_CONTACT.website}
+                </a>
               </p>
             </div>
           </div>

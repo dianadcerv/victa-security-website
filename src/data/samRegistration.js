@@ -24,7 +24,7 @@ export const VICTA_CONTACT = {
   email: 'diana@victasecuritysolutions.com',
   phone: '312-450-0314',
   phoneTel: '3124500314',
-  website: 'victasecuritysolutions.com',
+  website: 'www.victasecuritysolutions.com',
   websiteUrl: 'https://www.victasecuritysolutions.com',
 };
 
