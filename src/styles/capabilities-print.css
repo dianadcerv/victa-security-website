@@ -34,6 +34,12 @@
     background: #eef2f6 !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
+    overflow: visible !important;
+    break-inside: avoid;
+  }
+
+  .capabilities-print-root .capabilities-statement {
+    overflow: visible !important;
   }
 
   @page {

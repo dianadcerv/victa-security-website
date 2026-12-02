@@ -1,4 +1,5 @@
 import React from 'react';
+import CodeDefinitionList from './CodeDefinitionList';
 import {
   AFFILIATIONS,
   CAPABILITIES_AUDIENCES,
@@ -12,10 +13,11 @@ import {
   MANUFACTURER_PAST_PERFORMANCE,
   NAICS_CODES,
   NIGP_CODES,
+  PROCUREMENT_PORTALS,
   PRODUCT_SERVICE_CODES,
-  REGISTRATIONS,
   SAM_REGISTRATION,
   VICTA_CONTACT,
+  VICTA_READINESS_PHOTOS,
   formatPhysicalAddress,
 } from '../data/samRegistration';
 
@@ -53,7 +55,7 @@ function CompanyDataSidebar({ className = '' }) {
 
   return (
     <aside
-      className={`capabilities-sidebar-panel capabilities-card rounded-lg border border-slate-700 bg-slate-900/40 p-5 space-y-4 text-sm ${className}`}
+      className={`capabilities-sidebar-panel capabilities-card rounded-lg border border-slate-700 bg-slate-900/40 p-5 sm:p-6 space-y-4 text-sm min-w-0 overflow-hidden ${className}`}
     >
       <SectionLabel>Company data</SectionLabel>
       <div>
@@ -89,39 +91,31 @@ function CompanyDataSidebar({ className = '' }) {
       <hr className="border-slate-700" />
       <div>
         <div className="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-2">NAICS (federal)</div>
-        <ul className="space-y-1.5 text-slate-300">
-          {NAICS_CODES.map((entry) => (
-            <li key={entry.code} className="pl-[3.25rem] -indent-[3.25rem]">
-              <span className="inline-block w-[3.25rem] font-semibold text-slate-100">{entry.code}</span>
-              {entry.title}
-              {entry.primary ? (
-                <span className="ml-1 text-xs font-semibold uppercase text-amber-500">(primary)</span>
-              ) : null}
-            </li>
-          ))}
-        </ul>
+        <CodeDefinitionList items={NAICS_CODES} codeClassName="shrink-0 w-[3.25rem] font-semibold text-slate-100 tabular-nums" />
       </div>
       <hr className="border-slate-700" />
       <div>
         <div className="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-2">
           NIGP class-item codes (state, local and schools)
         </div>
-        <ul className="space-y-1.5 text-slate-300">
-          {NIGP_CODES.map((entry) => (
-            <li key={entry.code} className="pl-[3.25rem] -indent-[3.25rem]">
-              <span className="inline-block w-[3.25rem] font-semibold text-slate-100">{entry.code}</span>
-              {entry.title}
-              {entry.primary ? (
-                <span className="ml-1 text-xs font-semibold uppercase text-amber-500">(primary)</span>
-              ) : null}
-            </li>
-          ))}
-        </ul>
+        <CodeDefinitionList items={NIGP_CODES} codeClassName="shrink-0 w-[3.25rem] font-semibold text-slate-100 tabular-nums" />
       </div>
       <hr className="border-slate-700" />
-      <div>
-        <div className="text-xs font-semibold text-slate-500 uppercase tracking-wide">Registrations</div>
-        <p className="text-slate-300">{REGISTRATIONS.join(' · ')}</p>
+      <div className="space-y-3 min-w-0">
+        <div className="text-xs font-semibold text-slate-500 uppercase tracking-wide">Procurement portals & registrations</div>
+        {PROCUREMENT_PORTALS.map((portal) => (
+          <div key={portal.id} className="min-w-0">
+            <p className="font-semibold text-slate-100 text-[13px] leading-snug">{portal.title}</p>
+            <ul className="mt-1 space-y-0.5 text-slate-400 text-xs leading-relaxed list-disc pl-4">
+              {portal.lines.map((line) => (
+                <li key={line} className="break-words">
+                  {line}
+                </li>
+              ))}
+            </ul>
+            {portal.note ? <p className="mt-1 text-slate-500 text-[11px] leading-relaxed">{portal.note}</p> : null}
+          </div>
+        ))}
       </div>
       <div>
         <div className="text-xs font-semibold text-slate-500 uppercase tracking-wide">Affiliations</div>
@@ -174,23 +168,33 @@ export function CapabilitiesStatementHeader({ showFlag = true }) {
 export default function CapabilitiesStatement({ layout = 'stacked', showPhotos = true, showFooterCta = true }) {
   const gridClass =
     layout === 'document'
-      ? 'lg:grid lg:grid-cols-[minmax(240px,280px)_1fr] lg:gap-8 lg:items-start'
+      ? 'lg:grid lg:grid-cols-[minmax(16rem,20rem)_minmax(0,1fr)] xl:grid-cols-[minmax(17.5rem,22rem)_minmax(0,1fr)] lg:gap-8 lg:items-start'
       : 'space-y-8';
 
   return (
-    <div className={`capabilities-statement space-y-8 ${gridClass}`}>
+    <div className={`capabilities-statement space-y-8 min-w-0 overflow-x-hidden ${gridClass}`}>
       {layout === 'document' ? <CompanyDataSidebar className="lg:sticky lg:top-28" /> : null}
 
       <div className="space-y-8 min-w-0">
         {layout !== 'document' ? (
           <div className="grid gap-6 lg:grid-cols-2">
             <CompanyDataSidebar />
-            <div className="capabilities-card rounded-lg border border-slate-800 bg-slate-900/40 p-6 space-y-4">
-              <SectionLabel>Registrations & affiliations</SectionLabel>
-              <p className="text-slate-300 text-sm">
-                <span className="font-semibold text-slate-100">Registrations:</span> {REGISTRATIONS.join(' · ')}
-              </p>
-              <p className="text-slate-300 text-sm">
+            <div className="capabilities-card rounded-lg border border-slate-800 bg-slate-900/40 p-6 space-y-4 min-w-0">
+              <SectionLabel>Procurement portals & affiliations</SectionLabel>
+              <ul className="space-y-3 text-slate-300 text-sm">
+                {PROCUREMENT_PORTALS.map((portal) => (
+                  <li key={portal.id}>
+                    <span className="font-semibold text-slate-100">{portal.title}</span>
+                    <ul className="mt-1 list-disc pl-5 text-slate-400 text-xs space-y-0.5">
+                      {portal.lines.map((line) => (
+                        <li key={line}>{line}</li>
+                      ))}
+                    </ul>
+                    {portal.note ? <p className="mt-1 text-slate-500 text-xs">{portal.note}</p> : null}
+                  </li>
+                ))}
+              </ul>
+              <p className="text-slate-300 text-sm pt-2 border-t border-slate-800">
                 <span className="font-semibold text-slate-100">Affiliations:</span> {AFFILIATIONS}
               </p>
             </div>
@@ -216,6 +220,23 @@ export default function CapabilitiesStatement({ layout = 'stacked', showPhotos =
                 <h3 className="font-bold text-slate-100 text-sm mb-1">{item.title}</h3>
                 <p className="text-slate-400 text-sm leading-relaxed">{item.body}</p>
               </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="space-y-4">
+          <SectionLabel>Readiness & trauma response</SectionLabel>
+          <p className="text-slate-500 text-xs max-w-3xl">
+            Beyond glazing, Victa supports agencies with bleeding-control readiness and on-site preparedness training.
+          </p>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {VICTA_READINESS_PHOTOS.map((photo) => (
+              <figure key={photo.src} className="capabilities-card m-0 overflow-hidden rounded-lg border border-slate-700">
+                <div className="aspect-[4/3] bg-slate-900">
+                  <img src={photo.src} alt={photo.alt} className="h-full w-full object-cover" loading="lazy" />
+                </div>
+                <figcaption className="px-3 py-2 text-xs text-slate-500">{photo.caption}</figcaption>
+              </figure>
             ))}
           </div>
         </section>
@@ -256,13 +277,13 @@ export default function CapabilitiesStatement({ layout = 'stacked', showPhotos =
         {showPhotos ? (
           <section className="space-y-4">
             <SectionLabel>Clear-Armor in use</SectionLabel>
-            <div className="grid gap-4 sm:grid-cols-3">
+            <div className="grid gap-4 sm:max-w-md">
               {CLEAR_ARMOR_IN_USE_PHOTOS.map((photo) => (
                 <figure key={photo.src} className="capabilities-card m-0 overflow-hidden rounded-lg border border-slate-700">
-                  <div className="aspect-[4/3] bg-slate-900">
-                    <img src={photo.src} alt={photo.alt} className="h-full w-full object-cover" loading="lazy" />
+                  <div className="aspect-[3/4] sm:aspect-[4/5] bg-slate-900">
+                    <img src={photo.src} alt={photo.alt} className="h-full w-full object-cover object-center" loading="lazy" />
                   </div>
-                  <figcaption className="px-2 py-1.5 text-xs text-slate-500">{photo.caption}</figcaption>
+                  <figcaption className="px-3 py-2 text-xs text-slate-500">{photo.caption}</figcaption>
                 </figure>
               ))}
             </div>

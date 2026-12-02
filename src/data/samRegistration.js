@@ -28,7 +28,36 @@ export const VICTA_CONTACT = {
   websiteUrl: 'https://www.victasecuritysolutions.com',
 };
 
-export const REGISTRATIONS = ['SAM.gov (All Awards, active through Nov 2, 2027)', 'Illinois BidBuy'];
+/** Detailed procurement portal registrations (sidebar + government section). */
+export const PROCUREMENT_PORTALS = [
+  {
+    id: 'sam',
+    title: 'SAM.gov (Federal, All Awards)',
+    lines: [
+      'Active through Nov 2, 2027',
+      'UEI GWNWAAESCLE6 · CAGE 277J8',
+      'Disaster Response Registry',
+    ],
+  },
+  {
+    id: 'nita-rta',
+    title: 'NITA / RTA Chicago Supplier Portal',
+    lines: [
+      'Registered vendor · rtachicago.org/supplierportal',
+      'Northern Illinois Transit Authority / Regional Transportation Authority',
+    ],
+    note:
+      'This registration is with the NITA / RTA supplier portal only. CTA, Metra, and Pace use separate procurement portals.',
+  },
+  {
+    id: 'illinois',
+    title: 'Illinois BidBuy / Illinois Procurement Gateway (IPG)',
+    lines: ['State of Illinois procurement registration (NIGP codes)'],
+  },
+];
+
+/** One-line summary for compact copy elsewhere on the site. */
+export const REGISTRATIONS = PROCUREMENT_PORTALS.map((portal) => portal.title);
 
 export const AFFILIATIONS =
   'President, North American Association of Sales Engineers (NAASE) · ASIS International, Chicago Chapter';
@@ -113,6 +142,40 @@ export const CAPABILITIES_AUDIENCES = [
   },
 ];
 
+/** Victa readiness (not Clear-Armor product shots). Shown above "Who this is for". */
+export const VICTA_READINESS_PHOTOS = [
+  {
+    src: '/images/clear-armor-product-test.jpg',
+    alt: 'TRU Trauma SOS emergency bleeding-control kit in sealed packaging',
+    caption: 'TRU Trauma emergency bleeding-control kit.',
+  },
+  {
+    src: '/images/clear-armor-installation-method.jpg',
+    alt: 'On-site security and preparedness training with instructor and participants',
+    caption: 'On-site security and preparedness training.',
+  },
+];
+
+/** Clear-Armor laminate performance imagery only. */
+export const CLEAR_ARMOR_IN_USE_PHOTOS = [
+  {
+    src: '/images/clear-armor-facility-install.jpg',
+    alt: 'Clear-Armor security laminate on glass showing multiple impact marks with the pane held intact',
+    caption: 'Clear-Armor security laminate holding intact after impact testing.',
+  },
+];
+
+export const TRANSIT_SHELTER_GLASS = {
+  src: '/images/transit-shelter-shattered-glass.jpg',
+  alt: 'Shattered tempered glass on a public transit shelter panel in Chicago',
+  caption:
+    "Photo by Victa Security Solutions: a shattered transit shelter panel in Chicago (not a Victa or Clear-Armor installation).",
+  lead:
+    'Public transit and municipal agencies face the same glass risk at shelters, stations, and street-level enclosures: standard tempered glass can shatter completely on impact, leaving hazards on sidewalks and platforms and driving repeat replacement costs.',
+  contrast:
+    'Clear-Armor security laminate is applied to existing glass so the pane holds together after impact, which can reduce debris and buy time for repairs without a full window replacement.',
+};
+
 export const MANUFACTURER_PAST_PERFORMANCE = {
   sectionTitle: 'Manufacturer past performance: Clear-Armor projects',
   intro: 'Work performed and referenced directly by Clear-Armor.',
@@ -131,24 +194,6 @@ export const MANUFACTURER_PAST_PERFORMANCE = {
   confidentialityNote:
     "Additional past performance references are available upon request. We keep a strict confidentiality policy for our clients' benefit.",
 };
-
-export const CLEAR_ARMOR_IN_USE_PHOTOS = [
-  {
-    src: '/images/clear-armor-product-test.jpg',
-    alt: 'Clear-Armor product test of security laminate on glass after impact',
-    caption: 'Clear-Armor product test.',
-  },
-  {
-    src: '/images/clear-armor-installation-method.jpg',
-    alt: 'Clear-Armor technician installing security laminate at a window edge',
-    caption: 'Clear-Armor installation method.',
-  },
-  {
-    src: '/images/clear-armor-facility-install.jpg',
-    alt: 'Clear-Armor crew installing security laminate on a facility glass entrance',
-    caption: 'Clear-Armor facility installation.',
-  },
-];
 
 export const CLEAR_ARMOR_HIGHLIGHTS = [
   {
@@ -170,7 +215,7 @@ export const CLEAR_ARMOR_HIGHLIGHTS = [
 ];
 
 export const CLEAR_ARMOR_PRODUCTS_NOTE =
-  'SL-15 (15 mil) · SL-31 (31 mil) · BR bullet-resistant laminate (not bulletproof; Clear-Armor\'s product ratings depend on the glass and configuration). clear-armor.com.';
+  "SL-15 (15 mil) · SL-31 (31 mil) · BR bullet-resistant laminate (not bulletproof; Clear-Armor's product ratings depend on the glass and configuration). clear-armor.com.";
 
 export const CAPABILITIES_FOOTER_CTA = "Let's look at the glass you already have";
 

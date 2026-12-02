@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Building2, Download, Mail, ChevronRight, FileText } from 'lucide-react';
 import PageMeta from '../components/PageMeta';
 import CapabilitiesStatement, { CapabilitiesStatementHeader } from '../components/CapabilitiesStatement';
+import ProcurementPortalsSection from '../components/ProcurementPortalsSection';
 import { useConsultation } from '../context/ConsultationContext';
 import {
   CAPABILITY_STATEMENT_PATH,
@@ -33,9 +34,9 @@ export default function GovernmentPage() {
           </div>
           <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Government contracting</h1>
           <p className="text-xl text-slate-300 max-w-3xl leading-relaxed">
-            Victa Security Solutions LLC is registered in SAM.gov (All Awards, active through Nov 2, 2027) and listed on
-            Illinois BidBuy. We support federal, state, and local buyers and prime contractors as a specialty subcontractor
-            and Clear-Armor ambassador.
+            Victa Security Solutions LLC is registered in SAM.gov (All Awards, active through Nov 2, 2027), the NITA / RTA
+            Chicago Supplier Portal, and Illinois BidBuy / IPG. We support federal, state, and local buyers and prime
+            contractors as a specialty subcontractor and Clear-Armor ambassador.
           </p>
           <div className="flex flex-wrap gap-4">
             <Link
@@ -93,6 +94,8 @@ export default function GovernmentPage() {
               </ul>
             </div>
           </div>
+
+          <ProcurementPortalsSection />
 
           <CapabilitiesStatement layout="stacked" showPhotos showFooterCta />
         </div>
