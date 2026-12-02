@@ -6,7 +6,7 @@ export const SAM_REGISTRATION = {
   uei: 'GWNWAAESCLE6',
   cageCode: '277J8',
   samStatus: 'All Awards, active through Nov 2, 2027',
-  ownership: 'Woman-owned business',
+  ownership: 'Woman-owned business (working toward certification)',
   serviceArea: 'Illinois, Indiana, and Wisconsin',
   physicalAddress: {
     street: '2442 W Fletcher St',
@@ -15,7 +15,7 @@ export const SAM_REGISTRATION = {
     zip: '60618',
   },
   locationTagline: 'Chicago, Illinois',
-  roles: ['Specialty subcontractor', 'Clear-Armor ambassador'],
+  roles: ['Specialty subcontractor', 'Clear-Armor Ambassador'],
 };
 
 export const VICTA_CONTACT = {
@@ -99,7 +99,7 @@ export const CAPABILITIES_NARRATIVE = {
   problem:
     'Broken glass, a break-in, or a smash-and-grab can shut a facility down and drive up replacement costs. Public-agency facilities and the contractors bidding their work need a way to harden public-facing glass without tearing out the windows.',
   howWeHelp:
-    'Victa is a small Chicago firm and a Clear-Armor ambassador. We work as a specialty subcontractor to general contractors, and directly with facility and procurement staff. We apply Clear-Armor security laminate to existing glass so the pane holds together after impact and can delay smash-and-grab and forced entry.',
+    'Victa is a small Chicago firm and a Clear-Armor Ambassador. We work as a specialty subcontractor to general contractors, and directly with facility and procurement staff. We apply Clear-Armor security laminate to existing glass so the pane holds together after impact and can delay smash-and-grab and forced entry.',
 };
 
 export const CAPABILITIES_WHAT_WE_DO = [
@@ -142,7 +142,10 @@ export const CAPABILITIES_AUDIENCES = [
   },
 ];
 
-/** Victa readiness (not Clear-Armor product shots). Shown above "Who this is for". */
+export const VICTA_READINESS_INTRO =
+  'TruTrauma readiness and on-site preparedness training are Clear-Armor offerings. Victa Security Solutions coordinates these programs with communities and organizations alongside glazing assessments and install support.';
+
+/** Victa coordinates Clear-Armor readiness offerings (kit and training imagery). */
 export const VICTA_READINESS_PHOTOS = [
   {
     src: '/images/clear-armor-product-test.jpg',

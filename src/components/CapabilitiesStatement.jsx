@@ -18,6 +18,7 @@ import {
   PRODUCT_SERVICE_CODES,
   SAM_REGISTRATION,
   VICTA_CONTACT,
+  VICTA_READINESS_INTRO,
   VICTA_READINESS_PHOTOS,
   formatPhysicalAddress,
 } from '../data/samRegistration';
@@ -202,6 +203,81 @@ export default function CapabilitiesStatement({ layout = 'stacked', showPhotos =
           </div>
         ) : null}
 
+        <section className="capabilities-highlight-band capabilities-card grid gap-4 rounded-lg bg-[#0F172A] p-6 sm:grid-cols-2 text-slate-300 text-sm min-w-0">
+          {CLEAR_ARMOR_HIGHLIGHTS.map((item) => (
+            <div key={item.title}>
+              <h3 className="font-bold text-white text-sm mb-1">{item.title}</h3>
+              <p className="text-slate-400 leading-relaxed">{item.body}</p>
+            </div>
+          ))}
+        </section>
+
+                <section className="space-y-4">
+          <SectionLabel>Who this is for</SectionLabel>
+          <div className="grid gap-4 md:grid-cols-3">
+            {CAPABILITIES_AUDIENCES.map((card) => (
+              <div
+                key={card.title}
+                className={`capabilities-card rounded-lg border border-slate-700 border-t-[3px] p-4 ${
+                  card.accent ? 'border-t-amber-500' : 'border-t-slate-100'
+                } bg-slate-900/40`}
+              >
+                <h3 className="font-extrabold text-slate-100 text-sm mb-1">{card.title}</h3>
+                <p className="text-slate-400 text-sm leading-relaxed">{card.body}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="space-y-4">
+          <SectionLabel>Readiness & trauma response</SectionLabel>
+          <p className="text-slate-400 text-sm max-w-3xl leading-relaxed">{VICTA_READINESS_INTRO}</p>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {VICTA_READINESS_PHOTOS.map((photo) => (
+              <figure key={photo.src} className="capabilities-card m-0 overflow-hidden rounded-lg border border-slate-700">
+                <div className="aspect-[4/3] bg-slate-900">
+                  <img src={photo.src} alt={photo.alt} className="h-full w-full object-cover" loading="lazy" />
+                </div>
+                <figcaption className="px-3 py-2 text-xs text-slate-500">{photo.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+
+        <section className="capabilities-card rounded-lg border border-amber-500/40 border-t-4 border-t-amber-500 bg-slate-900/50 p-6">
+          <SectionLabel>{MANUFACTURER_PAST_PERFORMANCE.sectionTitle}</SectionLabel>
+          <p className="text-slate-500 text-xs mb-3">{MANUFACTURER_PAST_PERFORMANCE.intro}</p>
+          <div className="grid gap-4 md:grid-cols-2 text-sm text-slate-300">
+            {MANUFACTURER_PAST_PERFORMANCE.projects.map((project) => (
+              <div key={project.name}>
+                <p>
+                  <span className="font-semibold text-slate-100">{project.name}</span>
+                  {project.year ? ` (${project.year}).` : '.'} {project.description}
+                </p>
+              </div>
+            ))}
+          </div>
+          <p className="text-slate-500 text-xs mt-4">{MANUFACTURER_PAST_PERFORMANCE.confidentialityNote}</p>
+        </section>
+
+        <ClearArmorTestingSection />
+
+        {showPhotos ? (
+          <section className="space-y-4">
+            <SectionLabel>Clear-Armor in use</SectionLabel>
+            <div className="grid gap-4 sm:max-w-md">
+              {CLEAR_ARMOR_IN_USE_PHOTOS.map((photo) => (
+                <figure key={photo.src} className="capabilities-card m-0 overflow-hidden rounded-lg border border-slate-700">
+                  <div className="aspect-[3/4] sm:aspect-[4/5] bg-slate-900">
+                    <img src={photo.src} alt={photo.alt} className="h-full w-full object-cover object-center" loading="lazy" />
+                  </div>
+                  <figcaption className="px-3 py-2 text-xs text-slate-500">{photo.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </section>
+        ) : null}
+
         <div className="grid gap-6 md:grid-cols-2">
           <section className="capabilities-card rounded-lg border border-slate-800 bg-slate-900/40 p-6">
             <SectionLabel>The problem</SectionLabel>
@@ -225,82 +301,6 @@ export default function CapabilitiesStatement({ layout = 'stacked', showPhotos =
           </div>
         </section>
 
-        <section className="space-y-4">
-          <SectionLabel>Readiness & trauma response</SectionLabel>
-          <p className="text-slate-500 text-xs max-w-3xl">
-            Beyond glazing, Victa supports agencies with bleeding-control readiness and on-site preparedness training.
-          </p>
-          <div className="grid gap-4 sm:grid-cols-2">
-            {VICTA_READINESS_PHOTOS.map((photo) => (
-              <figure key={photo.src} className="capabilities-card m-0 overflow-hidden rounded-lg border border-slate-700">
-                <div className="aspect-[4/3] bg-slate-900">
-                  <img src={photo.src} alt={photo.alt} className="h-full w-full object-cover" loading="lazy" />
-                </div>
-                <figcaption className="px-3 py-2 text-xs text-slate-500">{photo.caption}</figcaption>
-              </figure>
-            ))}
-          </div>
-        </section>
-
-        <section className="space-y-4">
-          <SectionLabel>Who this is for</SectionLabel>
-          <div className="grid gap-4 md:grid-cols-3">
-            {CAPABILITIES_AUDIENCES.map((card) => (
-              <div
-                key={card.title}
-                className={`capabilities-card rounded-lg border border-slate-700 border-t-[3px] p-4 ${
-                  card.accent ? 'border-t-amber-500' : 'border-t-slate-100'
-                } bg-slate-900/40`}
-              >
-                <h3 className="font-extrabold text-slate-100 text-sm mb-1">{card.title}</h3>
-                <p className="text-slate-400 text-sm leading-relaxed">{card.body}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section className="capabilities-card rounded-lg border border-amber-500/40 border-t-4 border-t-amber-500 bg-slate-900/50 p-6">
-          <SectionLabel>{MANUFACTURER_PAST_PERFORMANCE.sectionTitle}</SectionLabel>
-          <p className="text-slate-500 text-xs mb-3">{MANUFACTURER_PAST_PERFORMANCE.intro}</p>
-          <div className="grid gap-4 md:grid-cols-2 text-sm text-slate-300">
-            {MANUFACTURER_PAST_PERFORMANCE.projects.map((project) => (
-              <div key={project.name}>
-                <p>
-                  <span className="font-semibold text-slate-100">{project.name}</span>
-                  {project.year ? ` (${project.year}).` : '.'} {project.description}
-                </p>
-              </div>
-            ))}
-          </div>
-          <p className="text-slate-500 text-xs mt-4">{MANUFACTURER_PAST_PERFORMANCE.confidentialityNote}</p>
-        </section>
-
-        {showPhotos ? (
-          <section className="space-y-4">
-            <SectionLabel>Clear-Armor in use</SectionLabel>
-            <div className="grid gap-4 sm:max-w-md">
-              {CLEAR_ARMOR_IN_USE_PHOTOS.map((photo) => (
-                <figure key={photo.src} className="capabilities-card m-0 overflow-hidden rounded-lg border border-slate-700">
-                  <div className="aspect-[3/4] sm:aspect-[4/5] bg-slate-900">
-                    <img src={photo.src} alt={photo.alt} className="h-full w-full object-cover object-center" loading="lazy" />
-                  </div>
-                  <figcaption className="px-3 py-2 text-xs text-slate-500">{photo.caption}</figcaption>
-                </figure>
-              ))}
-            </div>
-          </section>
-        ) : null}
-
-        <ClearArmorTestingSection />
-
-        <section className="capabilities-highlight-band capabilities-card grid gap-4 rounded-lg bg-[#0F172A] p-6 sm:grid-cols-2 text-slate-300 text-sm">
-          {CLEAR_ARMOR_HIGHLIGHTS.map((item) => (
-            <div key={item.title}>
-              <h3 className="font-bold text-white text-sm mb-1">{item.title}</h3>
-              <p className="text-slate-400 leading-relaxed">{item.body}</p>
-            </div>
-          ))}
-        </section>
 
         <p className="text-slate-400 text-xs leading-relaxed">
           <span className="font-semibold text-slate-200">Clear-Armor products we work with:</span> {CLEAR_ARMOR_PRODUCTS_NOTE}

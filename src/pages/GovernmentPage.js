@@ -23,7 +23,7 @@ export default function GovernmentPage() {
     <>
       <PageMeta
         title="Government Contracting | Victa Security Solutions"
-        description="Victa Security Solutions LLC: SAM.gov All Awards registration through Nov 2, 2027. UEI GWNWAAESCLE6, CAGE 277J8. Woman-owned business. Clear-Armor ambassador and specialty subcontractor in Illinois, Indiana, and Wisconsin."
+        description="Victa Security Solutions LLC: SAM.gov All Awards registration through Nov 2, 2027. UEI GWNWAAESCLE6, CAGE 277J8. Woman-owned business (working toward certification). Clear-Armor Ambassador and specialty subcontractor in Illinois, Indiana, and Wisconsin."
       />
 
       <header className="pt-32 pb-12 px-6 border-b border-slate-800">
@@ -36,7 +36,7 @@ export default function GovernmentPage() {
           <p className="text-xl text-slate-300 max-w-3xl leading-relaxed">
             Victa Security Solutions LLC is registered in SAM.gov (All Awards, active through Nov 2, 2027), the NITA / RTA
             Chicago Supplier Portal, and Illinois BidBuy / IPG. We support federal, state, and local buyers and prime
-            contractors as a specialty subcontractor and Clear-Armor ambassador.
+            contractors as a specialty subcontractor and Clear-Armor Ambassador.
           </p>
           <div className="flex flex-wrap gap-4">
             <Link
@@ -95,9 +95,13 @@ export default function GovernmentPage() {
             </div>
           </div>
 
-          <ProcurementPortalsSection />
-
           <CapabilitiesStatement layout="stacked" showPhotos showFooterCta />
+        </div>
+      </section>
+
+      <section className="py-12 px-6 border-t border-slate-800">
+        <div className="max-w-6xl mx-auto">
+          <ProcurementPortalsSection />
         </div>
       </section>
 

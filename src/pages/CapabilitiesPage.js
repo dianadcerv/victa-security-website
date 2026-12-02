@@ -33,7 +33,7 @@ export default function CapabilitiesPage() {
     <div className="capabilities-print-root">
       <PageMeta
         title="Capabilities Statement | Victa Security Solutions"
-        description="Digital capabilities statement for Victa Security Solutions LLC. UEI GWNWAAESCLE6, CAGE 277J8. Clear-Armor ambassador and specialty subcontractor serving Illinois, Indiana, and Wisconsin."
+        description="Digital capabilities statement for Victa Security Solutions LLC. UEI GWNWAAESCLE6, CAGE 277J8. Clear-Armor Ambassador and specialty subcontractor serving Illinois, Indiana, and Wisconsin."
       />
 
       <div className="capabilities-print-hide border-b border-slate-800 bg-slate-950/95 sticky top-[4.25rem] z-40 backdrop-blur">
