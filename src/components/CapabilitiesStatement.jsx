@@ -91,6 +91,28 @@ export default function CapabilitiesStatement({
       ) : null}
 
       <div className="space-y-8 min-w-0">
+        <div className="grid gap-6 md:grid-cols-2">
+          <section className="capabilities-card rounded-lg border border-slate-800 bg-slate-900/40 p-6">
+            <SectionLabel>The problem</SectionLabel>
+            <p className="text-slate-300 text-sm leading-relaxed">{CAPABILITIES_NARRATIVE.problem}</p>
+          </section>
+          <section className="capabilities-card rounded-lg border border-slate-800 bg-slate-900/40 p-6">
+            <SectionLabel>How we help</SectionLabel>
+            <p className="text-slate-300 text-sm leading-relaxed">{CAPABILITIES_NARRATIVE.howWeHelp}</p>
+          </section>
+        </div>
+
+        <section className="capabilities-card rounded-lg border border-slate-800 bg-slate-900/40 p-6 space-y-4">
+          <SectionLabel>What we do</SectionLabel>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {CAPABILITIES_WHAT_WE_DO.map((item) => (
+              <div key={item.title} className={item.fullWidth ? 'sm:col-span-2' : ''}>
+                <h3 className="font-bold text-slate-100 text-sm mb-1">{item.title}</h3>
+                <p className="text-slate-400 text-sm leading-relaxed">{item.body}</p>
+              </div>
+            ))}
+          </div>
+        </section>
 
         <section className="capabilities-highlight-band capabilities-card grid gap-4 rounded-lg bg-[#0F172A] p-6 sm:grid-cols-2 text-slate-300 text-sm min-w-0">
           {CLEAR_ARMOR_HIGHLIGHTS.map((item) => (
@@ -166,30 +188,6 @@ export default function CapabilitiesStatement({
             </div>
           </section>
         ) : null}
-
-        <div className="grid gap-6 md:grid-cols-2">
-          <section className="capabilities-card rounded-lg border border-slate-800 bg-slate-900/40 p-6">
-            <SectionLabel>The problem</SectionLabel>
-            <p className="text-slate-300 text-sm leading-relaxed">{CAPABILITIES_NARRATIVE.problem}</p>
-          </section>
-          <section className="capabilities-card rounded-lg border border-slate-800 bg-slate-900/40 p-6">
-            <SectionLabel>How we help</SectionLabel>
-            <p className="text-slate-300 text-sm leading-relaxed">{CAPABILITIES_NARRATIVE.howWeHelp}</p>
-          </section>
-        </div>
-
-        <section className="capabilities-card rounded-lg border border-slate-800 bg-slate-900/40 p-6 space-y-4">
-          <SectionLabel>What we do</SectionLabel>
-          <div className="grid gap-4 sm:grid-cols-2">
-            {CAPABILITIES_WHAT_WE_DO.map((item) => (
-              <div key={item.title} className={item.fullWidth ? 'sm:col-span-2' : ''}>
-                <h3 className="font-bold text-slate-100 text-sm mb-1">{item.title}</h3>
-                <p className="text-slate-400 text-sm leading-relaxed">{item.body}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
 
         <p className="text-slate-400 text-xs leading-relaxed">
           <span className="font-semibold text-slate-200">Clear-Armor products we work with:</span> {CLEAR_ARMOR_PRODUCTS_NOTE}
