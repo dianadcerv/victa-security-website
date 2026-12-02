@@ -29,7 +29,7 @@ export default function GovernmentPage() {
             <Building2 size={16} aria-hidden />
             SAM.gov registered
           </div>
-          <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Government contracting</h1>
+          <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Government Contracting</h1>
           <p className="text-xl text-slate-300 max-w-3xl leading-relaxed">
             Victa Security Solutions LLC is registered in SAM.gov (All Awards, active through Nov 2, 2027), the NITA / RTA
             Chicago Supplier Portal, and Illinois BidBuy / IPG. We support federal, state, and local buyers and prime
@@ -88,7 +88,7 @@ export default function GovernmentPage() {
 
       <section className="py-16 px-6 bg-slate-900/50 border-t border-slate-800">
         <div className="max-w-4xl mx-auto bg-amber-500/10 border border-amber-500/30 rounded-lg p-10 space-y-6">
-          <h2 className="text-2xl font-bold text-center">Contracting contact</h2>
+          <h2 className="text-2xl font-bold text-center">Contracting Contact</h2>
           <p className="text-slate-300 text-center">
             For teaming, quotes, or assessment requests related to government needs, reach out directly or use the digital
             capabilities statement for procurement teams.
@@ -118,7 +118,7 @@ export default function GovernmentPage() {
           <p className="text-center">
             <button
               type="button"
-              onClick={() => openConsultation('Government / contracting inquiry')}
+              onClick={() => openConsultation('Government / Contracting inquiry')}
               className="text-sm text-slate-400 hover:text-amber-500 underline-offset-2 hover:underline"
             >
               Open the consultation form now

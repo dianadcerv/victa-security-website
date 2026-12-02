@@ -176,10 +176,10 @@ export default function CapabilitiesStatement({
         {showPhotos ? (
           <section className="space-y-4">
             <SectionLabel>Clear-Armor in use</SectionLabel>
-            <div className="grid gap-4 sm:max-w-md">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
               {CLEAR_ARMOR_IN_USE_PHOTOS.map((photo) => (
-                <figure key={photo.src} className="capabilities-card m-0 overflow-hidden rounded-lg border border-slate-700">
-                  <div className="aspect-[3/4] sm:aspect-[4/5] bg-slate-900">
+                <figure key={photo.src} className="capabilities-card m-0 flex h-full flex-col overflow-hidden rounded-lg border border-slate-700">
+                  <div className="aspect-[4/5] bg-slate-900">
                     <img src={photo.src} alt={photo.alt} className="h-full w-full object-cover object-center" loading="lazy" />
                   </div>
                   <figcaption className="px-3 py-2 text-xs text-slate-500">{photo.caption}</figcaption>

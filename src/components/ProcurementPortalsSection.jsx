@@ -20,7 +20,7 @@ export default function ProcurementPortalsSection() {
         </p>
       </div>
       <div className="grid gap-8 lg:grid-cols-2 lg:items-start">
-        <ul className="space-y-6">
+        <ul className="space-y-6 lg:pr-4">
           {PROCUREMENT_PORTALS.map((portal) => (
             <li key={portal.id} className="space-y-2">
               <h3 className="font-bold text-slate-100 text-sm">{portal.title}</h3>
@@ -33,12 +33,12 @@ export default function ProcurementPortalsSection() {
             </li>
           ))}
         </ul>
-        <figure className="m-0 overflow-hidden rounded-lg border border-slate-700">
-          <div className="aspect-[3/4] max-h-[28rem] bg-slate-900">
+        <figure className="m-0 mx-auto w-full max-w-md overflow-hidden rounded-lg border border-slate-700 lg:justify-self-center">
+          <div className="flex aspect-[3/4] max-h-[28rem] items-center justify-center bg-slate-900">
             <img
               src={TRANSIT_SHELTER_GLASS.src}
               alt={TRANSIT_SHELTER_GLASS.alt}
-              className="h-full w-full object-cover object-center"
+              className="mx-auto h-full w-full max-h-[28rem] object-cover object-center"
               loading="lazy"
             />
           </div>

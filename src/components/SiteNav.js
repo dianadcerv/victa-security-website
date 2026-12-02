@@ -52,7 +52,7 @@ export default function SiteNav() {
             TruArmor
           </Link>
           <Link to="/government" className={navLinkClass('/government')}>
-            Government
+            Government Contracting
           </Link>
           <a href={sectionHref('#about')} className="text-slate-300 hover:text-amber-500 transition">
             About
@@ -81,7 +81,7 @@ export default function SiteNav() {
             TruArmor
           </Link>
           <Link to="/government" className="block text-slate-300 hover:text-amber-500" onClick={closeMenu}>
-            Government
+            Government Contracting
           </Link>
           <a href={sectionHref('#about')} className="block text-slate-300 hover:text-amber-500" onClick={closeMenu}>
             About

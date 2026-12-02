@@ -146,25 +146,24 @@ export const VICTA_READINESS_INTRO =
   'TruTrauma readiness and on-site preparedness training are Clear-Armor offerings. Victa Security Solutions coordinates these programs with communities and organizations alongside glazing assessments and install support.';
 
 /** Victa coordinates Clear-Armor readiness offerings (kit and training imagery). */
-export const VICTA_READINESS_PHOTOS = [
-  {
-    src: '/images/clear-armor-product-test.jpg',
-    alt: 'TRU Trauma SOS emergency bleeding-control kit in sealed packaging',
-    caption: 'TRU Trauma emergency bleeding-control kit.',
-  },
-  {
-    src: '/images/clear-armor-installation-method.jpg',
-    alt: 'On-site security and preparedness training with instructor and participants',
-    caption: 'On-site security and preparedness training.',
-  },
-];
+export const VICTA_READINESS_PHOTOS = [];
 
 /** Clear-Armor laminate performance imagery only. */
 export const CLEAR_ARMOR_IN_USE_PHOTOS = [
   {
-    src: '/images/clear-armor-facility-install.jpg',
+    src: '/images/clear-armor-product-test.jpg',
     alt: 'Clear-Armor security laminate on glass showing multiple impact marks with the pane held intact',
     caption: 'Clear-Armor security laminate holding intact after impact testing.',
+  },
+  {
+    src: '/images/clear-armor-installation-method.jpg',
+    alt: 'Technician applying a Clear-Armor installation strip along the edge of a window',
+    caption: 'Clear-Armor window-edge installation method.',
+  },
+  {
+    src: '/images/clear-armor-facility-install.jpg',
+    alt: 'Clear-Armor crew installing security laminate on commercial lobby glass doors',
+    caption: 'Clear-Armor commercial facility entrance installation.',
   },
 ];
 
