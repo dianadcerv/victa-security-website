@@ -8,6 +8,14 @@
     display: none !important;
   }
 
+  .capabilities-print-root,
+  .capabilities-print-root .capabilities-statement,
+  .capabilities-print-root .capabilities-surface {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    color-adjust: exact;
+  }
+
   .capabilities-print-root {
     background: #fff !important;
     color: #111827 !important;
@@ -38,6 +46,9 @@
     border-color: #d1d5db !important;
     box-shadow: none !important;
     overflow: visible !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    color-adjust: exact;
   }
 
   .capabilities-print-root .capabilities-sidebar-panel {
@@ -48,8 +59,9 @@
   .capabilities-print-root .capabilities-highlight-band,
   .capabilities-print-root .capabilities-print-footer-cta {
     background: #f3f4f6 !important;
-    -webkit-print-color-adjust: economy;
-    print-color-adjust: economy;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    color-adjust: exact;
   }
 
   .capabilities-print-root .capabilities-print-header-band {
@@ -58,6 +70,9 @@
 
   .capabilities-print-root [class*='bg-slate-900'] {
     background-color: #fff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    color-adjust: exact;
   }
 
   .capabilities-print-root .capabilities-sidebar-contact {
@@ -65,6 +80,9 @@
     border: 1px solid #d1d5db !important;
     border-top: 3px solid #d97706 !important;
     color: #111827 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    color-adjust: exact;
   }
 
   .capabilities-print-root .capabilities-sidebar-contact strong,
@@ -78,6 +96,7 @@
     text-decoration: underline;
   }
 
+  /* Body copy: dark ink on light fills (readable with or without background graphics). */
   .capabilities-print-root .text-white,
   .capabilities-print-root .text-slate-50,
   .capabilities-print-root .text-slate-100,
@@ -94,13 +113,20 @@
     color: #4b5563 !important;
   }
 
+  /* Brand gold accents (section labels, bullets, top rules). */
   .capabilities-print-root .text-amber-400,
   .capabilities-print-root .text-amber-500 {
-    color: #92400e !important;
+    color: #d97706 !important;
+  }
+
+  .capabilities-print-root .border-amber-500,
+  .capabilities-print-root [class*='border-t-amber'],
+  .capabilities-print-root [class*='border-amber'] {
+    border-color: #d97706 !important;
   }
 
   .capabilities-print-root a {
-    color: #1e3a5f !important;
+    color: #0f172a !important;
   }
 
   .capabilities-print-root .border-slate-700,
@@ -117,10 +143,12 @@
     color: #111827 !important;
   }
 
-  .capabilities-print-root img {
+  .capabilities-print-root img,
+  .capabilities-print-root svg {
     max-width: 100% !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
+    color-adjust: exact;
   }
 
   .capabilities-print-root figure {
@@ -129,6 +157,9 @@
 
   .capabilities-print-root [class*='aspect-'] {
     background: #f3f4f6 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    color-adjust: exact;
   }
 
   .capabilities-print-root ul {
