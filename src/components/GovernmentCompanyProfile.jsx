@@ -123,7 +123,7 @@ export default function GovernmentCompanyProfile({ variant = 'full', className =
 
   if (variant === 'sidebar') {
     return (
-      <aside className={`${shell} ${className}`}>
+      <aside className={`${shell} lg:mt-0 ${className}`}>
         <CompanyRegistrationBlock compact />
         <hr className="border-slate-700" />
         <IndustryCodesBlock compact />

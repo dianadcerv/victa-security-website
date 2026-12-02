@@ -79,18 +79,22 @@ export default function CapabilitiesStatement({
   showFooterCta = true,
   includeCompanyProfile = true,
 }) {
-  const gridClass =
+  const rootClass =
     layout === 'document'
-      ? 'lg:grid lg:grid-cols-[minmax(16rem,20rem)_minmax(0,1fr)] xl:grid-cols-[minmax(17.5rem,22rem)_minmax(0,1fr)] lg:gap-8 lg:items-start'
-      : 'space-y-8';
+      ? 'capabilities-statement min-w-0 overflow-x-hidden flex flex-col gap-8 lg:grid lg:grid-cols-[minmax(16rem,20rem)_minmax(0,1fr)] xl:grid-cols-[minmax(17.5rem,22rem)_minmax(0,1fr)] lg:items-start lg:gap-8'
+      : 'capabilities-statement space-y-8 min-w-0 overflow-x-hidden';
+
+  const mainColumnClass = layout === 'document' ? 'space-y-8 min-w-0 lg:mt-0' : 'space-y-8 min-w-0';
 
   return (
-    <div className={`capabilities-statement space-y-8 min-w-0 overflow-x-hidden ${gridClass}`}>
+    <div className={rootClass}>
       {layout === 'document' && includeCompanyProfile ? (
-        <GovernmentCompanyProfile variant="sidebar" className="lg:sticky lg:top-28" />
+        <div className="min-w-0 lg:mt-0 lg:self-start">
+          <GovernmentCompanyProfile variant="sidebar" className="lg:sticky lg:top-28 lg:mt-0" />
+        </div>
       ) : null}
 
-      <div className="space-y-8 min-w-0">
+      <div className={mainColumnClass}>
         <div className="grid gap-6 md:grid-cols-2">
           <section className="capabilities-card rounded-lg border border-slate-800 bg-slate-900/40 p-6">
             <SectionLabel>The problem</SectionLabel>
