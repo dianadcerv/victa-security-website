@@ -146,7 +146,18 @@ export const VICTA_READINESS_INTRO =
   'TruTrauma readiness and on-site preparedness training are Clear-Armor offerings. Victa Security Solutions coordinates these programs with communities and organizations alongside glazing assessments and install support.';
 
 /** Victa coordinates Clear-Armor readiness offerings (kit and training imagery). */
-export const VICTA_READINESS_PHOTOS = [];
+export const VICTA_READINESS_PHOTOS = [
+  {
+    src: '/images/trutrauma-kit.jpg',
+    alt: 'TRU Trauma SOS emergency bleeding-control kit in sealed packaging',
+    caption: 'TRU Trauma emergency bleeding-control kit.',
+  },
+  {
+    src: '/images/trutrauma-training.jpg',
+    alt: 'On-site security and preparedness training with instructor and participants',
+    caption: 'On-site security and preparedness training.',
+  },
+];
 
 /** Clear-Armor laminate performance imagery only. */
 export const CLEAR_ARMOR_IN_USE_PHOTOS = [
