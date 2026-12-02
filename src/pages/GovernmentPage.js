@@ -1,0 +1,131 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, Building2, Download, Mail, FileText } from 'lucide-react';
+import PageMeta from '../components/PageMeta';
+import CapabilitiesStatement, { CapabilitiesStatementHeader } from '../components/CapabilitiesStatement';
+import GovernmentCompanyProfile from '../components/GovernmentCompanyProfile';
+import ProcurementPortalsSection from '../components/ProcurementPortalsSection';
+import { useConsultation } from '../context/ConsultationContext';
+import {
+  CAPABILITY_STATEMENT_PATH,
+  CONTRACTING_EMAIL,
+  SHOW_CAPABILITY_STATEMENT_SECTION,
+  VICTA_CONTACT,
+} from '../data/samRegistration';
+
+export default function GovernmentPage() {
+  const { openConsultation } = useConsultation();
+
+  return (
+    <>
+      <PageMeta
+        title="Government Contracting | Victa Security Solutions"
+        description="Victa Security Solutions LLC: SAM.gov All Awards registration through Nov 2, 2027. UEI GWNWAAESCLE6, CAGE 277J8. Woman-owned business (working toward certification). Clear-Armor Ambassador and specialty subcontractor in Illinois, Indiana, and Wisconsin."
+      />
+
+      <header className="pt-32 pb-12 px-6 border-b border-slate-800">
+        <div className="max-w-6xl mx-auto space-y-8">
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-amber-500/10 border border-amber-500/30 rounded-full text-amber-500 text-sm font-semibold">
+            <Building2 size={16} aria-hidden />
+            SAM.gov registered
+          </div>
+          <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Government Contracting</h1>
+          <p className="text-xl text-slate-300 max-w-3xl leading-relaxed">
+            Victa Security Solutions LLC is registered in SAM.gov (All Awards, active through Nov 2, 2027), the NITA / RTA
+            Chicago Supplier Portal, and Illinois BidBuy / IPG. We support federal, state, and local buyers and prime
+            contractors as a specialty subcontractor and Clear-Armor Ambassador.
+          </p>
+          <div className="flex flex-wrap gap-4">
+            <Link
+              to="/government/capabilities"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-amber-500 text-slate-950 rounded-lg font-semibold hover:bg-amber-400 transition"
+            >
+              <FileText size={20} aria-hidden />
+              View digital capabilities statement
+              <ArrowRight size={18} aria-hidden />
+            </Link>
+            <a
+              href={`mailto:${CONTRACTING_EMAIL}`}
+              className="inline-flex items-center gap-2 px-6 py-3 border border-slate-700 rounded-lg font-semibold text-slate-300 hover:border-amber-500 hover:text-amber-500 transition"
+            >
+              <Mail size={18} aria-hidden />
+              {CONTRACTING_EMAIL}
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <section className="py-12 px-6">
+        <div className="max-w-6xl mx-auto space-y-10">
+          <CapabilitiesStatementHeader showFlag />
+
+          <GovernmentCompanyProfile variant="full" />
+
+          <CapabilitiesStatement layout="stacked" showPhotos showFooterCta includeCompanyProfile={false} />
+        </div>
+      </section>
+
+      <section className="py-12 px-6 border-t border-slate-800">
+        <div className="max-w-6xl mx-auto">
+          <ProcurementPortalsSection />
+        </div>
+      </section>
+
+      {SHOW_CAPABILITY_STATEMENT_SECTION ? (
+        <section className="py-12 px-6 border-t border-slate-800">
+          <div className="max-w-6xl mx-auto text-center">
+            <a
+              href={CAPABILITY_STATEMENT_PATH}
+              download
+              className="inline-flex items-center gap-3 px-6 py-3 bg-amber-500 text-slate-950 rounded-lg font-semibold hover:bg-amber-400 transition"
+            >
+              <Download size={20} aria-hidden />
+              Download capability statement (PDF)
+            </a>
+          </div>
+        </section>
+      ) : null}
+
+      <section className="py-16 px-6 bg-slate-900/50 border-t border-slate-800">
+        <div className="max-w-4xl mx-auto bg-amber-500/10 border border-amber-500/30 rounded-lg p-10 space-y-6">
+          <h2 className="text-2xl font-bold text-center">Contracting Contact</h2>
+          <p className="text-slate-300 text-center">
+            For teaming, quotes, or assessment requests related to government needs, reach out directly or use the digital
+            capabilities statement for procurement teams.
+          </p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a
+              href={`mailto:${VICTA_CONTACT.email}`}
+              className="inline-flex items-center gap-2 text-amber-500 hover:text-amber-400 font-semibold"
+            >
+              <Mail size={18} aria-hidden />
+              {VICTA_CONTACT.email}
+            </a>
+            <a
+              href={`tel:${VICTA_CONTACT.phoneTel}`}
+              className="inline-flex items-center gap-2 text-slate-300 hover:text-amber-500 font-semibold"
+            >
+              {VICTA_CONTACT.phone}
+            </a>
+            <Link
+              to="/government/capabilities"
+              className="inline-flex items-center gap-2 px-6 py-3 border border-slate-700 rounded-lg font-semibold text-slate-300 hover:border-amber-500 hover:text-amber-500 transition"
+            >
+              Capabilities statement
+              <ArrowRight size={18} aria-hidden />
+            </Link>
+          </div>
+          <p className="text-center">
+            <button
+              type="button"
+              onClick={() => openConsultation('Government / Contracting inquiry')}
+              className="text-sm text-slate-400 hover:text-amber-500 underline-offset-2 hover:underline"
+            >
+              Open the consultation form now
+            </button>
+          </p>
+        </div>
+      </section>
+    </>
+  );
+}
