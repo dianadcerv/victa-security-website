@@ -18,6 +18,12 @@ export const INTEREST_OPTIONS = [
     discoveryLabel: 'Physical Security Assessment',
   },
   {
+    label: 'Grant Vulnerability Assessment (VA)',
+    slug: 'grant-vulnerability-assessment',
+    docTitle: 'Intake Form - Grant Vulnerability Assessment',
+    discoveryLabel: 'Grant Vulnerability Assessment (VA)',
+  },
+  {
     label: 'Security Laminate / Glass Hardening',
     slug: 'security-laminate-glass-hardening',
     docTitle: 'Intake Form - Security Laminate / Glass Hardening',

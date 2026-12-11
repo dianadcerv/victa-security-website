@@ -165,7 +165,12 @@ export default function HomePage() {
                   'Threat assessments and vulnerability analysis',
                   'Physical hardening recommendations (glazing, perimeter, access control)',
                   'Official Clear-Armor laminate and TruArmor guidance when the assessment supports it',
+                  'Grant vulnerability assessment (VA) requests for Illinois nonprofits',
                 ],
+                learnMore: {
+                  to: '/grants',
+                  label: 'Nonprofit security grant prep (free checklist)',
+                },
               },
               {
                 icon: Users,
@@ -208,7 +213,16 @@ export default function HomePage() {
                       </li>
                     ))}
                   </ul>
-                  {service.learnMore && (
+                  {service.learnMore && service.learnMore.to && (
+                    <Link
+                      to={service.learnMore.to}
+                      className="mt-auto inline-flex items-center gap-2 pt-4 text-sm text-amber-500 hover:text-amber-400 transition"
+                    >
+                      {service.learnMore.label}
+                      <ArrowRight size={16} aria-hidden />
+                    </Link>
+                  )}
+                  {service.learnMore && service.learnMore.href && (
                     <a
                       href={service.learnMore.href}
                       target="_blank"

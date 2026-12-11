@@ -43,6 +43,11 @@ export default function SiteFooter() {
                 </Link>
               </li>
               <li>
+                <Link to="/grants" className="hover:text-amber-500 transition">
+                  Nonprofit Security Grants
+                </Link>
+              </li>
+              <li>
                 <a href="/#about" className="hover:text-amber-500 transition">
                   About
                 </a>

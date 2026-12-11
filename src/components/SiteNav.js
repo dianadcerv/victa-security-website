@@ -38,7 +38,7 @@ export default function SiteNav() {
         >
           {menuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
-        <div className="hidden md:flex gap-8 items-center">
+        <div className="hidden md:flex gap-5 items-center">
           <a href={sectionHref('#approach')} className="text-slate-300 hover:text-amber-500 transition">
             Approach
           </a>
@@ -53,6 +53,9 @@ export default function SiteNav() {
           </Link>
           <Link to="/government" className={navLinkClass('/government')}>
             Government Contracting
+          </Link>
+          <Link to="/grants" className={navLinkClass('/grants')}>
+            Grants
           </Link>
           <a href={sectionHref('#about')} className="text-slate-300 hover:text-amber-500 transition">
             About
@@ -82,6 +85,9 @@ export default function SiteNav() {
           </Link>
           <Link to="/government" className="block text-slate-300 hover:text-amber-500" onClick={closeMenu}>
             Government Contracting
+          </Link>
+          <Link to="/grants" className="block text-slate-300 hover:text-amber-500" onClick={closeMenu}>
+            Nonprofit Grants
           </Link>
           <a href={sectionHref('#about')} className="block text-slate-300 hover:text-amber-500" onClick={closeMenu}>
             About

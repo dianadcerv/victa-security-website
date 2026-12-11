@@ -33,6 +33,11 @@ const INTEREST_TEMPLATES = [
     docTitle: 'Intake Form - Physical Security Assessment',
   },
   {
+    label: 'Grant Vulnerability Assessment (VA)',
+    slug: 'grant-vulnerability-assessment',
+    docTitle: 'Intake Form - Grant Vulnerability Assessment',
+  },
+  {
     label: 'Security Laminate / Glass Hardening',
     slug: 'security-laminate',
     docTitle: 'Intake Form - Security Laminate / Glass Hardening',
