@@ -9,7 +9,7 @@
   "rewrites": [
     {
       "source": "/intake/:path*",
-      "destination": "/index.html"
+      "destination": "/spa-shell.html"
     }
   ]
 }

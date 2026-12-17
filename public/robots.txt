@@ -7,15 +7,20 @@ Sitemap: https://www.victasecuritysolutions.com/sitemap.xml
 
 User-agent: GPTBot
 Allow: /
+Disallow: /intake/
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /intake/
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /intake/
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /intake/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /intake/

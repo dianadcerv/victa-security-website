@@ -11,13 +11,13 @@ export default function DiscoveryPage() {
   }
 
   return (
-  <>
-    <PageMeta
-      title="Client Discovery Intake | Victa Security Solutions"
-      description="Private client discovery intake for Victa Security Solutions LLC. Scheduling links route here for tailored security assessment questions."
-    />
+    <div className="min-h-screen bg-slate-950 text-slate-50">
+      <PageMeta
+        title="Client Discovery Intake | Victa Security Solutions"
+        description="Private client discovery intake for Victa Security Solutions LLC. Scheduling links route here for tailored security assessment questions."
+      />
 
-    <main className="pt-32 pb-20 px-6">
+      <main className="pt-32 pb-20 px-6">
       <div className="max-w-2xl mx-auto space-y-6">
         <h1 className="text-4xl font-bold tracking-tight">Client discovery intake</h1>
         <p className="text-lg text-slate-300 leading-relaxed">
@@ -33,7 +33,7 @@ export default function DiscoveryPage() {
           to learn about assessment-first consulting for schools, companies, and municipalities.
         </p>
       </div>
-    </main>
-  </>
+      </main>
+    </div>
   );
 }

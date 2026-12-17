@@ -15,11 +15,13 @@ function escapeHtml(value) {
  * @param {{ noIndex?: boolean }} [options]
  */
 export function renderHeadHtml(pathname, options = {}) {
-  const seo = seoForPath(pathname);
+  const seo = options.seo || seoForPath(pathname);
   const { title, description, canonical, jsonLd } = seo;
   const noIndex = options.noIndex || false;
+  const includeJsonLd = options.includeJsonLd !== false;
 
-  const jsonLdBlocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+  const jsonLdBlocks =
+    includeJsonLd && jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 
   const lines = [
     `<title>${escapeHtml(title)}</title>`,
@@ -45,4 +47,17 @@ export function renderHeadHtml(pathname, options = {}) {
   });
 
   return lines.join('\n    ');
+}
+
+/** Empty-root HTML shell for SPA-only routes (e.g. /intake/*). */
+export function renderIntakeShellHeadHtml() {
+  return renderHeadHtml('/intake', {
+    seo: {
+      title: 'Private discovery intake | Victa Security Solutions',
+      description: 'Private client discovery questionnaire for Victa Security Solutions LLC.',
+      canonical: 'https://www.victasecuritysolutions.com/intake/',
+    },
+    noIndex: true,
+    includeJsonLd: false,
+  });
 }

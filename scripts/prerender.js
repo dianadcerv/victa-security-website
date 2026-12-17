@@ -19,7 +19,7 @@ require.extensions['.css'] = () => undefined;
 process.env.REACT_APP_PRERENDER_BODY = '1';
 
 const { PRERENDER_PATHS } = require('../src/seo/publicRoutes');
-const { renderHeadHtml } = require('../src/seo/renderHeadHtml');
+const { renderHeadHtml, renderIntakeShellHeadHtml } = require('../src/seo/renderHeadHtml');
 const { renderUrl } = require('../src/prerenderApp');
 
 const BUILD_DIR = path.join(__dirname, '..', 'build');
@@ -57,6 +57,13 @@ function main() {
   }
 
   const template = fs.readFileSync(TEMPLATE_PATH, 'utf8');
+
+  const spaShellHtml = injectPrerenderedHtml(template, {
+    appHtml: '',
+    headHtml: renderIntakeShellHeadHtml(),
+  });
+  fs.writeFileSync(path.join(BUILD_DIR, 'spa-shell.html'), spaShellHtml, 'utf8');
+  console.log('Wrote spa-shell.html for client-only routes (/intake/*)');
 
   PRERENDER_PATHS.forEach((routePath) => {
     const { appHtml } = renderUrl(routePath);
