@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useParams, useSearchParams } from 'react-router-dom';
 import { CheckCircle } from 'lucide-react';
+import PageMeta from '../components/PageMeta';
 import SiteHeader from '../components/SiteHeader';
 import FormField from '../components/FormField';
 import { discoverySections, allFieldIds } from '../data/discoveryQuestions';
@@ -179,6 +180,11 @@ export default function DiscoveryIntake() {
   if (submitted) {
     return (
       <div className="min-h-screen bg-slate-950 text-slate-50">
+        <PageMeta
+          title="Discovery intake received | Victa Security Solutions"
+          description="Private client discovery intake for Victa Security Solutions LLC."
+          noIndex
+        />
         <SiteHeader />
         <main className="pt-32 pb-20 px-6">
           <div className="max-w-2xl mx-auto text-center space-y-6">
@@ -196,6 +202,11 @@ export default function DiscoveryIntake() {
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-50">
+      <PageMeta
+        title="Private discovery intake | Victa Security Solutions"
+        description="Private client discovery questionnaire for Victa Security Solutions LLC."
+        noIndex
+      />
       <SiteHeader />
       <main className="pt-28 pb-20 px-6">
         <div className="max-w-3xl mx-auto space-y-10">

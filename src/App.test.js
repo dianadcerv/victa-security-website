@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
+import { HelmetProvider } from 'react-helmet-async';
 import HomePage from './pages/HomePage';
 import { ConsultationContext } from './context/ConsultationContext';
 
@@ -23,11 +24,13 @@ const mockConsultation = {
 
 test('home page shows strategic consulting headline', () => {
   render(
-    <MemoryRouter>
-      <ConsultationContext.Provider value={mockConsultation}>
-        <HomePage />
-      </ConsultationContext.Provider>
-    </MemoryRouter>
+    <HelmetProvider>
+      <MemoryRouter>
+        <ConsultationContext.Provider value={mockConsultation}>
+          <HomePage />
+        </ConsultationContext.Provider>
+      </MemoryRouter>
+    </HelmetProvider>
   );
 
   expect(

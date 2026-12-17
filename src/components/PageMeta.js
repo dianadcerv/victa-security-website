@@ -1,28 +1,27 @@
-import { useEffect } from 'react';
+import React, { useMemo } from 'react';
+import { useLocation } from 'react-router-dom';
+import Seo from './Seo';
+import { seoForPath } from '../seo/publicRoutes';
 
-export default function PageMeta({ title, description }) {
-  useEffect(() => {
-    const previousTitle = document.title;
-    document.title = title;
+/**
+ * Applies route SEO from central config. Pages may pass title/description overrides
+ * so copy stays co-located on the page while prerender uses the same fields.
+ */
+export default function PageMeta({ title, description, noIndex = false, jsonLd }) {
+  const { pathname } = useLocation();
+  const defaults = useMemo(() => seoForPath(pathname), [pathname]);
 
-    let meta = document.querySelector('meta[name="description"]');
-    const previousDescription = meta ? meta.getAttribute('content') : '';
-    if (description) {
-      if (!meta) {
-        meta = document.createElement('meta');
-        meta.setAttribute('name', 'description');
-        document.head.appendChild(meta);
-      }
-      meta.setAttribute('content', description);
-    }
+  if (process.env.REACT_APP_PRERENDER_BODY === '1') {
+    return null;
+  }
 
-    return () => {
-      document.title = previousTitle;
-      if (meta && description) {
-        meta.setAttribute('content', previousDescription);
-      }
-    };
-  }, [title, description]);
-
-  return null;
+  return (
+    <Seo
+      title={title || defaults.title}
+      description={description || defaults.description}
+      canonical={defaults.canonical}
+      noIndex={noIndex}
+      jsonLd={jsonLd || defaults.jsonLd}
+    />
+  );
 }
