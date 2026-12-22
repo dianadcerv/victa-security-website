@@ -7,6 +7,11 @@
     }
   ],
   "routes": [
+    {
+      "src": "/tru-armor",
+      "dest": "/truarmor",
+      "status": 308
+    },
     { "handle": "filesystem" },
     {
       "src": "/intake/(.*)",
