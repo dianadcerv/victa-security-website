@@ -9,6 +9,7 @@ import GovernmentPage from './pages/GovernmentPage';
 import CapabilitiesPage from './pages/CapabilitiesPage';
 import DiscoveryIntake from './pages/DiscoveryIntake';
 import DiscoveryPage from './pages/DiscoveryPage';
+import SecurityLaminateVsSecurityFilmPage from './pages/SecurityLaminateVsSecurityFilmPage';
 
 export default function AppRoutes() {
   return (
@@ -20,6 +21,10 @@ export default function AppRoutes() {
         <Route path="/tru-armor" element={<TruArmorRedirect />} />
         <Route path="/government" element={<GovernmentPage />} />
         <Route path="/government/capabilities" element={<CapabilitiesPage />} />
+        <Route
+          path="/security-laminate-vs-security-film"
+          element={<SecurityLaminateVsSecurityFilmPage />}
+        />
       </Route>
       <Route path="/intake/:clientSlug" element={<DiscoveryIntake />} />
       <Route path="/discovery" element={<DiscoveryPage />} />

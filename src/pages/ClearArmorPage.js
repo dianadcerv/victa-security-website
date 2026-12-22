@@ -96,6 +96,11 @@ export default function ClearArmorPage() {
             with or without power. As an official ambassador, Victa Security Solutions helps you assess fit, coordinate
             discreet installation, and align laminate choices with how your facility operates.
           </p>
+          <p className="text-slate-400">
+            <Link to="/security-laminate-vs-security-film" className="text-amber-500 hover:text-amber-400 font-semibold">
+              How is security laminate different from security film?
+            </Link>
+          </p>
           <div className="flex flex-wrap gap-4">
             <button
               type="button"

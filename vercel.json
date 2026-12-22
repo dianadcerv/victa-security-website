@@ -6,10 +6,16 @@
       "permanent": true
     }
   ],
-  "rewrites": [
+  "routes": [
+    { "handle": "filesystem" },
     {
-      "source": "/intake/:path*",
-      "destination": "/spa-shell.html"
+      "src": "/intake/(.*)",
+      "dest": "/spa-shell.html"
+    },
+    {
+      "src": "/(.*)",
+      "status": 404,
+      "dest": "/404.html"
     }
   ]
 }

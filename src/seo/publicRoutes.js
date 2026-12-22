@@ -1,10 +1,9 @@
-import {
-  SAM_REGISTRATION,
-  VICTA_CONTACT,
-  formatPhysicalAddress,
-} from '../data/samRegistration';
+import { formatPhysicalAddress } from '../data/samRegistration';
+import { buildSecurityLaminateVsFilmFaqJsonLd } from '../data/securityLaminateVsFilmFaq';
+import { localBusinessJsonLd, sharedOrgJsonLd } from './orgJsonLd';
+import { SITE_ORIGIN } from './site';
 
-export const SITE_ORIGIN = 'https://www.victasecuritysolutions.com';
+export { SITE_ORIGIN };
 
 const HOME_DESCRIPTION =
   'Victa Security Solutions LLC: assessment-first physical security consulting for schools, companies, and municipalities. Official Clear-Armor and TruArmor ambassador in the Chicago area.';
@@ -17,6 +16,7 @@ export const PRERENDER_PATHS = [
   '/government',
   '/government/capabilities',
   '/discovery',
+  '/security-laminate-vs-security-film',
 ];
 
 export function canonicalUrl(pathname) {
@@ -25,43 +25,6 @@ export function canonicalUrl(pathname) {
   }
   return `${SITE_ORIGIN}${pathname}`;
 }
-
-const sharedOrgJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: SAM_REGISTRATION.legalName,
-  url: SITE_ORIGIN,
-  email: VICTA_CONTACT.email,
-  logo: `${SITE_ORIGIN}/images/logo.png`,
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: SAM_REGISTRATION.physicalAddress.street,
-    addressLocality: SAM_REGISTRATION.physicalAddress.city,
-    addressRegion: SAM_REGISTRATION.physicalAddress.state,
-    postalCode: SAM_REGISTRATION.physicalAddress.zip,
-    addressCountry: 'US',
-  },
-};
-
-const localBusinessJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
-  name: SAM_REGISTRATION.legalName,
-  url: SITE_ORIGIN,
-  email: VICTA_CONTACT.email,
-  telephone: VICTA_CONTACT.phone,
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: SAM_REGISTRATION.physicalAddress.street,
-    addressLocality: SAM_REGISTRATION.physicalAddress.city,
-    addressRegion: SAM_REGISTRATION.physicalAddress.state,
-    postalCode: SAM_REGISTRATION.physicalAddress.zip,
-    addressCountry: 'US',
-  },
-  areaServed: SAM_REGISTRATION.serviceArea,
-  description:
-    'Strategic, assessment-first physical security consulting and threat mitigation for schools, companies, and municipalities.',
-};
 
 /** @type {Record<string, { title: string; description: string; jsonLd?: object | object[] }>} */
 export const ROUTE_SEO = {
@@ -99,6 +62,12 @@ export const ROUTE_SEO = {
     description:
       'Private client discovery intake for Victa Security Solutions LLC. Scheduling links route here for tailored security assessment questions.',
     jsonLd: sharedOrgJsonLd,
+  },
+  '/security-laminate-vs-security-film': {
+    title: "Security Laminate vs Security Window Film: What's the Difference? | Victa",
+    description:
+      'Security laminate and security window film both go on existing glass. See how they differ in thickness, strength and testing, from Victa Security Solutions LLC in Chicago.',
+    jsonLd: [sharedOrgJsonLd, localBusinessJsonLd, buildSecurityLaminateVsFilmFaqJsonLd()],
   },
 };
 
