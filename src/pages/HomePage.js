@@ -151,9 +151,18 @@ export default function HomePage() {
       <section id="services" className="py-20 px-6 scroll-mt-24">
         <div className="max-w-6xl mx-auto">
           <h2 className="text-4xl font-bold mb-4">Services</h2>
-          <p className="text-xl text-slate-300 mb-16 max-w-3xl">
+          <p className="text-xl text-slate-300 mb-6 max-w-3xl">
             I bring together physical security, Clear-Armor and TruArmor protection, and community strategy to help schools,
             companies, and municipalities harden their buildings and prepare their people.
+          </p>
+          <p className="text-slate-400 mb-16 max-w-3xl">
+            <Link
+              to="/security-laminate-vs-security-film"
+              className="text-amber-500 hover:text-amber-400 font-semibold inline-flex items-center gap-1"
+            >
+              How is security laminate different from security film?
+              <ArrowRight size={16} aria-hidden />
+            </Link>
           </p>
 
           <div className="grid md:grid-cols-3 gap-8 items-stretch">
