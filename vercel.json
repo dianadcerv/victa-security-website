@@ -1,12 +1,10 @@
 {
-  "redirects": [
-    {
-      "source": "/tru-armor",
-      "destination": "/truarmor",
-      "permanent": true
-    }
-  ],
   "routes": [
+    {
+      "src": "/tru-armor/?",
+      "status": 308,
+      "headers": { "Location": "/truarmor" }
+    },
     { "handle": "filesystem" },
     {
       "src": "/intake/(.*)",
